@@ -6,24 +6,27 @@ import { contenedor } from "./ui";
 const cursiva = Playfair_Display({ subsets: ["latin"], style: "italic", weight: "500", display: "swap", preload: false });
 
 /**
- * Lema de marca como elemento gráfico del footer (solo en el inicio): la parte "dicha" en la condensada
- * de titulares, la parte "matizada" en serif cursiva. El texto sale de LEMA en lib/site.ts.
+ * Lema de marca como elemento gráfico del footer (solo en el inicio). Las dos líneas van al mismo
+ * tamaño y alternan tipografía: condensada de titulares + serif cursiva naranja.
+ *   Recuperar tu pie | es posible.
+ *   Revisa con nosotros | si tu contrato de promesa tiene salida legal.
+ * El texto sale de LEMA en lib/site.ts.
  */
 export function LemaFooter() {
   const [inicio, matiz] = partir(LEMA.titular, "es posible.");
   const [accion, condicion] = partir(LEMA.invitacion, "si tu contrato");
+  const normal = "font-display font-bold tracking-[-0.02em] [font-stretch:78%]";
+  const especial = `${cursiva.className} font-medium tracking-[-0.01em] text-naranja`;
   return (
     <div className="border-b border-blanco/10">
-      <p className={`${contenedor} py-14 sm:py-20`}>
-        <span className="block font-display text-[clamp(46px,8.4vw,128px)] leading-[0.92] font-extrabold tracking-[-0.025em] uppercase [font-stretch:72%]">
-          {inicio}
-          <span className={`${cursiva.className} ml-[0.18em] text-[0.82em] font-medium tracking-[-0.01em] text-naranja normal-case`}>
-            {matiz}
-          </span>
+      <p className={`${contenedor} py-14 text-[clamp(30px,4.4vw,64px)] leading-[1.12] text-balance sm:py-20`}>
+        <span className="block">
+          <span className={normal}>{inicio}</span>
+          <span className={especial}>{matiz}</span>
         </span>
-        <span className="mt-5 block max-w-[34ch] text-[clamp(22px,2.8vw,40px)] leading-[1.15] sm:mt-7">
-          <span className="font-display font-bold tracking-[-0.01em] [font-stretch:78%]">{accion}</span>
-          <span className={`${cursiva.className} text-blanco/80`}>{condicion}</span>
+        <span className="mt-2 block max-w-[30ch]">
+          <span className={especial}>{accion}</span>
+          <span className={`${normal} text-blanco/85`}>{condicion}</span>
         </span>
       </p>
     </div>

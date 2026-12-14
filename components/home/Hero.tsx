@@ -51,7 +51,7 @@ export function Hero() {
               rel="noopener noreferrer"
               className="mt-1 block w-fit font-semibold text-blanco underline decoration-naranja decoration-2 underline-offset-4 hover:decoration-blanco"
             >
-              Todas pueden tener salida legal.
+              ¿Cuál es la tuya? Revisémoslo juntos.
               <span className="sr-only"> (video en Instagram, abre en una pestaña nueva)</span>
             </a>
           </p>
