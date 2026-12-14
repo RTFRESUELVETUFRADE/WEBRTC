@@ -1,32 +1,9 @@
 import { getImageProps } from "next/image";
 import Link from "next/link";
-import { CAMPANA_IVA, CIFRAS, CTA } from "@/lib/site";
+import { CIFRAS, CTA, LEMA } from "@/lib/site";
 import { botonPrimario, contenedor, enlaceSubrayado } from "../ui";
-import { HeroCarrusel } from "./HeroCarrusel";
-import { SlideIva } from "./SlideIva";
-
-// En escritorio el hero toma la proporción exacta de la foto (3:2): se ve completa, sin recortes
-// (cabeza, apretón de manos, maqueta y estatua).
-const MARCO = "min-h-[calc(100dvh-4rem)] lg:aspect-[3/2] lg:min-h-0";
 
 export function Hero() {
-  if (!CAMPANA_IVA.activa) {
-    return (
-      <section className={`flex flex-col ${MARCO}`}>
-        <HeroPie />
-      </section>
-    );
-  }
-  return (
-    <HeroCarrusel className={MARCO} nombres={["Recupera tu pie", "Recupera tu IVA"]}>
-      <HeroPie />
-      <SlideIva />
-    </HeroCarrusel>
-  );
-}
-
-/** Lámina principal: el servicio de siempre, recuperar el pie. */
-function HeroPie() {
   const comun = { alt: "", sizes: "100vw", quality: 75 };
   const {
     props: { srcSet: escritorio },
@@ -36,7 +13,9 @@ function HeroPie() {
   } = getImageProps({ ...comun, src: "/img/hero-movil.jpg", width: 1080, height: 1600 });
 
   return (
-    <div className="relative isolate flex flex-1 flex-col bg-negro text-blanco">
+    // En escritorio el hero toma la proporción exacta de la foto (3:2): se ve completa, sin recortes
+    // (cabeza, apretón de manos, maqueta y estatua).
+    <section className="relative isolate flex min-h-[calc(100dvh-4rem)] flex-col bg-negro text-blanco lg:aspect-[3/2] lg:min-h-0">
       <picture className="absolute inset-0 -z-10">
         <source media="(min-width: 768px)" srcSet={escritorio} />
         <img
@@ -60,10 +39,11 @@ function HeroPie() {
           <p className="inline-flex rounded-full bg-naranja px-3.5 py-1.5 text-[12px] font-bold tracking-[0.08em] text-blanco uppercase sm:text-[13px]">
             ¿Tienes un contrato de promesa vigente?
           </p>
-          <h1 className="mt-5 text-[38px] leading-[1.02] font-extrabold tracking-[-0.015em] sm:text-[52px] lg:text-[60px]">
-            Recuperamos el pie atrapado en tu contrato de promesa.
+          <h1 className="mt-5 text-[40px] leading-[1.02] font-extrabold tracking-[-0.015em] sm:text-[56px] lg:text-[64px]">
+            {LEMA.titular}
           </h1>
-          <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-blanco/90 sm:text-[18px]">
+          <p className="mt-4 max-w-[30ch] text-[21px] leading-snug font-semibold text-blanco sm:text-[24px]">{LEMA.invitacion}</p>
+          <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-blanco/85 sm:text-[17px]">
             Rechazo de crédito, atraso en la entrega, cesantía, enfermedad o cambio de condiciones.
             <a
               href="https://www.instagram.com/reel/DdpaPcFtugV/"
@@ -71,7 +51,7 @@ function HeroPie() {
               rel="noopener noreferrer"
               className="mt-1 block w-fit font-semibold text-blanco underline decoration-naranja decoration-2 underline-offset-4 hover:decoration-blanco"
             >
-              Todas tienen salida legal.
+              Todas pueden tener salida legal.
               <span className="sr-only"> (video en Instagram, abre en una pestaña nueva)</span>
             </a>
           </p>
@@ -93,6 +73,6 @@ function HeroPie() {
           <li><strong className="block text-[17px] text-blanco sm:inline sm:text-[15px]">Primera reunión</strong> sin costo</li>
         </ul>
       </div>
-    </div>
+    </section>
   );
 }

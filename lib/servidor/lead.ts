@@ -2,7 +2,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-/** Piezas comunes a todos los formularios de leads (caso de pie, consulta de IVA). */
+/** Piezas comunes a los formularios de leads (home y página de campañas). */
 
 export const ERROR_GENERICO = "No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos directo por WhatsApp.";
 

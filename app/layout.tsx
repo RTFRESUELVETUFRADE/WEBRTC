@@ -14,7 +14,7 @@ const titulo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-t
 const texto = Source_Sans_3({ subsets: ["latin"], variable: "--font-texto", display: "swap" });
 
 const DESCRIPCION =
-  "Abogados especialistas en contratos de promesa de compraventa. Recuperamos el pie ante rechazo de crédito, atraso en la entrega o cambio de condiciones. Primera reunión sin costo.";
+  "Abogados especialistas en contratos de promesa. Recuperar tu pie es posible: revisamos contigo si tu contrato tiene salida legal ante rechazo de crédito, atraso en la entrega o cambio de condiciones. Primera reunión sin costo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CL",
     siteName: SITE.nombre,
-    title: "Recuperamos el pie atrapado en tu contrato de promesa",
+    title: "Recuperar tu pie es posible. Revisa si tu contrato tiene salida legal.",
     description: DESCRIPCION,
   },
   twitter: { card: "summary_large_image" },
@@ -91,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenido" className="flex-1">
           {children}
         </main>
-        <OcultarEn rutas={["/formulario-campanas", "/recupera-iva"]}>
+        <OcultarEn rutas={["/formulario-campanas"]}>
           <PreFooter />
         </OcultarEn>
         <SiteFooter />

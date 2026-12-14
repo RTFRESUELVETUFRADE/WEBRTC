@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
     // URLs del sitio WordPress anterior, para no perder visitas ni anuncios que aún apunten a ellas.
     return [
       { source: "/formulario", destination: "/#formulario", permanent: true },
+      // Campaña IVA terminada: links antiguos (anuncios, Instagram) llegan al inicio en vez de a un 404.
+      { source: "/recupera-iva/:rest*", destination: "/", permanent: false },
       // Por si alguien escribe la dirección con ñ.
       { source: "/formulario-campa%C3%B1as", destination: "/formulario-campanas", permanent: true },
       { source: "/formulario/", destination: "/#formulario", permanent: true },

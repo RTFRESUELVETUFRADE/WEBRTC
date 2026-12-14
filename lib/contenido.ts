@@ -92,7 +92,7 @@ export const PREGUNTAS: Pregunta[] = [
     respuesta: [
       "Revisamos primero dos condiciones. La primera es que tu contrato de promesa siga vigente, es decir, que todavía no se haya firmado la escritura definitiva de compraventa. La segunda es que exista una causa concreta por la cual la operación no pudo concretarse.",
       "Las más frecuentes son el rechazo del crédito hipotecario, el atraso en la entrega, un cambio en las condiciones del proyecto, cláusulas que te perjudican de forma desproporcionada, o un hecho personal sobreviniente como una cesantía o una enfermedad.",
-      "Cada contrato es distinto y hay situaciones que no calzan exactamente con ninguna de estas categorías y que igualmente tienen salida. Para eso es la primera reunión gratuita: responder esta pregunta con tu contrato a la vista.",
+      "Cada contrato es distinto y hay situaciones que no calzan exactamente con ninguna de estas categorías y que igualmente pueden tener salida. Para eso es la primera reunión gratuita: responder esta pregunta con tu contrato a la vista.",
     ],
   },
   {

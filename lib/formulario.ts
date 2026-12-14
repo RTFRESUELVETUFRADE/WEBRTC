@@ -1,4 +1,4 @@
-/** Reglas compartidas por los formularios del sitio (caso de pie y consulta de IVA). */
+/** Reglas de validación de los formularios del sitio. */
 
 export const RE_NOMBRE = /^[\p{L}][\p{L}'’\-. ]+$/u;
 export const RE_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -24,8 +24,3 @@ export function normalizarTelefono(entrada: string) {
 
 export const formatoTelefono = (d: string) => (d.length > 4 ? `${d.slice(0, 4)} ${d.slice(4)}` : d);
 
-/** "María José Pérez Soto" → nombre "María", apellido "José Pérez Soto" (para la coincidencia de Meta). */
-export function separarNombre(completo: string) {
-  const partes = completo.trim().split(/\s+/);
-  return { nombre: partes[0] ?? "", apellido: partes.slice(1).join(" ") };
-}

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { LOGO_PATHS } from "@/components/brand-paths";
 
-export const alt = "Resuelve Tu Contrato: recuperamos el pie atrapado en tu contrato de promesa";
+export const alt = "Resuelve Tu Contrato: recuperar tu pie es posible. Revisa con nosotros si tu contrato de promesa tiene salida legal.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -36,9 +36,12 @@ export default async function Image() {
           </svg>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 64, fontWeight: 700, color: "#ffffff", lineHeight: 1.05, letterSpacing: -1 }}>
-              Recuperamos el pie atrapado en tu contrato de promesa.
+              Recuperar tu pie es posible.
             </div>
-            <div style={{ marginTop: 24, fontSize: 26, color: "rgba(255,255,255,0.85)" }}>
+            <div style={{ marginTop: 20, fontSize: 30, color: "#ffffff", lineHeight: 1.2 }}>
+              Revisa con nosotros si tu contrato de promesa tiene salida legal.
+            </div>
+            <div style={{ marginTop: 20, fontSize: 24, color: "rgba(255,255,255,0.75)" }}>
               Abogados inmobiliarios. Primera reunión sin costo.
             </div>
           </div>

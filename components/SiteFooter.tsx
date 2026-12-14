@@ -1,7 +1,9 @@
 import { FacebookLogo, InstagramLogo } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { CAMPANA_IVA, CTA, SITE, mapsUrl, whatsappUrl } from "@/lib/site";
+import { CTA, SITE, mapsUrl, whatsappUrl } from "@/lib/site";
 import { LogoRTC } from "./Brand";
+import { LemaFooter } from "./LemaFooter";
+import { MostrarEn } from "./OcultarEn";
 import { BotonPreferenciasCookies } from "./CookieConsent";
 import { botonBlanco, contenedor } from "./ui";
 
@@ -31,12 +33,15 @@ export function SiteFooter() {
   const enlace = "text-blanco/85 hover:text-naranja transition-colors";
   return (
     <footer className="bg-negro text-[15px] text-blanco">
+      <MostrarEn rutas={["/"]}>
+        <LemaFooter />
+      </MostrarEn>
       <div className={`${contenedor} grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.3fr_1fr] lg:py-16`}>
         <div>
           <LogoRTC className="h-9 w-auto text-blanco" />
           <p className="mt-4 font-semibold">{SITE.descriptor}</p>
           <p className="mt-2 max-w-[32ch] leading-relaxed text-blanco/75">
-            Recuperamos el pie de tu inversión inmobiliaria en todo Chile.
+            Te ayudamos a recuperar el pie de tu inversión inmobiliaria, en todo Chile.
           </p>
         </div>
 
@@ -46,9 +51,6 @@ export function SiteFooter() {
             <li><Link className={enlace} href="/">Inicio</Link></li>
             <li><Link className={enlace} href="/trayectoria">Trayectoria</Link></li>
             <li><Link className={enlace} href="/metodologia">Metodología</Link></li>
-            {CAMPANA_IVA.activa && (
-              <li><Link className={enlace} href={CAMPANA_IVA.ruta}>{CAMPANA_IVA.etiqueta}</Link></li>
-            )}
             <li><Link className={enlace} href="/#formulario">{CTA.principal}</Link></li>
             <li><a className={enlace} href={SITE.calendly} target="_blank" rel="noopener noreferrer">Agendar reunión</a></li>
           </ul>

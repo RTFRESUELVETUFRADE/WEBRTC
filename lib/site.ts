@@ -45,13 +45,14 @@ export const CIFRAS = {
 } as const;
 
 /**
- * Campaña transitoria "Recupera tu IVA" (Ley 21.850). Con activa: false desaparece del header,
- * del footer, del sitemap y del carrusel del hero; la página /recupera-iva queda solo por enlace directo.
+ * Lema de marca: la recuperación del pie es posible, no garantizada. La invitación es a revisar
+ * con nosotros si el contrato tiene salida legal. Regla de copy: se vale promocionar ("Recupera tu pie"),
+ * no afirmar resultados como hechos ("Recuperamos tu pie", "todas tienen salida"). Se usa en el hero, el footer, los metadatos y
+ * la imagen para compartir; cambiarlo aquí lo cambia en todas partes.
  */
-export const CAMPANA_IVA = {
-  activa: true,
-  ruta: "/recupera-iva",
-  etiqueta: "Recupera IVA",
+export const LEMA = {
+  titular: "Recuperar tu pie es posible.",
+  invitacion: "Revisa con nosotros si tu contrato de promesa tiene salida legal.",
 } as const;
 
 export const CTA = {
