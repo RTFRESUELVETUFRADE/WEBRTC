@@ -19,14 +19,14 @@ export function LemaFooter() {
   const especial = `${cursiva.className} font-medium tracking-[-0.01em] text-naranja`;
   return (
     <div className="border-b border-blanco/10">
-      <p className={`${contenedor} py-14 text-[clamp(30px,4.4vw,64px)] leading-[1.12] text-balance sm:py-20`}>
+      <p className={`${contenedor} py-10 text-[clamp(21px,2.3vw,32px)] leading-[1.2] text-balance sm:py-12`}>
         <span className="block">
-          <span className={normal}>{inicio}</span>
+          <span className={`${normal} text-blanco/90`}>{inicio}</span>
           <span className={especial}>{matiz}</span>
         </span>
-        <span className="mt-2 block max-w-[30ch]">
+        <span className="mt-1 block">
           <span className={especial}>{accion}</span>
-          <span className={`${normal} text-blanco/85`}>{condicion}</span>
+          <span className={`${normal} text-blanco/70`}>{condicion}</span>
         </span>
       </p>
     </div>
